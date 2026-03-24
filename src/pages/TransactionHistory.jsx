@@ -21,7 +21,7 @@ function TransactionRow({ tx, onViewDetail }) {
       <td style={{ fontWeight: 600 }}>{tx.product}</td>
       <td style={{ fontFamily: 'var(--font-mono)' }}>{tx.tokens}</td>
       <td style={{ color: 'var(--text-secondary)' }}>₱{tx.price}</td>
-      <td style={{ fontWeight: 700, color: 'var(--color-green)' }}>₱{tx.total.toLocaleString()}</td>
+      <td style={{ fontWeight: 700, color: tx.type === 'BUY' ? 'var(--color-green)' : 'var(--color-red)' }}>₱{tx.total.toLocaleString()}</td>
       <td style={{ fontSize: 11, color: 'var(--text-muted)' }}>{tx.date} {tx.time}</td>
       <td><Badge variant={tx.status === 'Confirmed' ? 'green' : 'amber'}>{tx.status}</Badge></td>
       <td>
@@ -48,7 +48,7 @@ function TransactionDetailModal({ tx, onClose }) {
   ];
 
   const valueColor = (key, val) => {
-    if (key === 'Total Value') return 'var(--color-green)';
+    if (key === 'Total Value') return tx.type === 'BUY' ? 'var(--color-green)' : 'var(--color-red)';
     if (key === 'Type') return tx.type === 'BUY' ? 'var(--color-green)' : 'var(--color-red)';
     return 'var(--text-primary)';
   };

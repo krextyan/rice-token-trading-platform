@@ -206,7 +206,7 @@ function RecentTransactions({ transactions }) {
                     <td><Badge variant={tx.type === 'BUY' ? 'green' : 'red'}>{tx.type}</Badge></td>
                     <td style={{ fontWeight: 600 }}>{tx.product}</td>
                     <td style={{ fontFamily: 'var(--font-mono)' }}>{tx.tokens}</td>
-                    <td style={{ fontWeight: 700, color: 'var(--color-green)' }}>₱{tx.total.toLocaleString()}</td>
+                    <td style={{ fontWeight: 700, color: tx.type === 'BUY' ? 'var(--color-green)' : 'var(--color-red)' }}>₱{tx.total.toLocaleString()}</td>
                     <td><Badge variant={tx.status === 'Confirmed' ? 'green' : 'amber'}>{tx.status}</Badge></td>
                   </tr>
                 ))}

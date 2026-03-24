@@ -75,7 +75,7 @@ export function Analytics({ analytics = {} }) {
                 <Cell fill="#00e5a0" />
                 <Cell fill="#ff4d6a" />
               </Pie>
-              <Tooltip {...CHART_TOOLTIP_STYLE} formatter={(v) => `₱${v.toLocaleString()}`} />
+              <Tooltip {...CHART_TOOLTIP_STYLE} itemStyle={{ color: '#fff' }} formatter={(v) => `₱${v.toLocaleString()}`} />
             </PieChart>
           </ResponsiveContainer>
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', marginTop: 8 }}>
